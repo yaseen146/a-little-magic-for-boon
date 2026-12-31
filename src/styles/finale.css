@@ -1,0 +1,60 @@
+.floating {
+  display: flex;
+  justify-content: center;
+  width: min(100%, 550px);
+  margin-bottom: 18px;
+}
+.floating div {
+  width: 32%;
+  background: #fff5e4;
+  padding: 1.4% 1.4% 5%;
+  rotate: -13deg;
+  box-shadow: 0 6px 22px #050f29a1;
+  animation: float 4s infinite;
+}
+.floating div:nth-child(2) {
+  z-index: 1;
+  rotate: 4deg;
+  animation-delay: -2s;
+  translate: 0 -10%;
+}
+.floating div:last-child {
+  rotate: 13deg;
+  animation-delay: -1s;
+}
+.floating .placeholder span {
+  font-size: clamp(8px, 2vw, 11px);
+  padding: 2px;
+  line-height: 1.2;
+  text-shadow: none;
+}
+.lines {
+  gap: 6vh;
+  background: #04112885;
+}
+.lines p {
+  font: 500 clamp(32px, 4.5vw, 62px)/1.16 var(--serif);
+  max-width: 800px;
+  text-wrap: balance;
+}
+.lines .signature {
+  font: 400 clamp(78px, 11vw, 156px) var(--script);
+}
+.line {
+  opacity: 0;
+  translate: 0 14px;
+  transition:
+    opacity 1.35s,
+    translate 1.35s;
+}
+.visibleLine {
+  opacity: 1;
+  translate: 0 0;
+}
+.ending h2 {
+  font-size: clamp(52px, 8vw, 99px);
+}
+.finale .glass {
+  padding: 12px 18px;
+  font-size: 14px;
+}
