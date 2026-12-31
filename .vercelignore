@@ -1,0 +1,11 @@
+private
+originals
+public/photos
+src/assets/photos
+*.local.*
+**/*.local.*
+.env*
+dist
+test-results
+playwright-report
+.git

@@ -1,0 +1,93 @@
+.wishes {
+  gap: 14px;
+}
+.constellation {
+  width: min(100%, 660px);
+  height: clamp(218px, 34svh, 340px);
+  position: relative;
+  margin: 8px auto;
+}
+.constellation > svg {
+  width: 100%;
+  height: 100%;
+}
+.star {
+  position: absolute;
+  translate: -50% -50%;
+  color: #ffe5a2;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  animation: shine 3s infinite alternate;
+  filter: drop-shadow(0 0 9px #ffb337);
+}
+.star:hover,
+.star.chosen {
+  scale: 1.18;
+  animation: none;
+  filter: drop-shadow(0 0 14px #ffd584);
+}
+.star svg {
+  grid-area: 1/1;
+}
+.star svg + svg {
+  color: #12304a;
+}
+.star[aria-pressed='true'] {
+  color: #c9e4ff;
+  filter: drop-shadow(0 0 7px #a0daff);
+  animation: none;
+}
+@keyframes shine {
+  to {
+    filter: drop-shadow(0 0 4px #ffc250);
+    color: #efb95d;
+  }
+}
+.wishText {
+  min-height: 152px;
+  width: min(540px, 100%);
+  text-shadow: 0 2px 6px #010e28;
+}
+.wishText small {
+  color: #ffe0a1;
+  letter-spacing: 0.07em;
+}
+.wishText div {
+  animation: appear 0.45s both;
+}
+.wishText h2 {
+  font-size: 34px;
+  margin: 10px auto 7px;
+  color: #ffe8b2;
+}
+.wishText p {
+  font-size: 16px;
+  line-height: 1.55;
+  text-wrap: balance;
+}
+.future {
+  background: radial-gradient(ellipse, #092e3fc9, transparent);
+}
+.coat {
+  position: relative;
+  width: 206px;
+  filter: drop-shadow(0 0 26px #ffd17359);
+}
+.scope,
+.pulse {
+  position: absolute;
+  left: 17%;
+  top: 31%;
+  color: #16344b;
+}
+.pulse {
+  left: 30%;
+  top: 68%;
+}
+.signature {
+  color: #ffe5a4;
+  text-shadow: 0 0 23px #ffbe42b0;
+  font: normal clamp(42px, 6vw, 66px) var(--script);
+}
