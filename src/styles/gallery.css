@@ -1,0 +1,132 @@
+.album {
+  gap: 14px;
+}
+.album h1 {
+  font-size: clamp(38px, 6vw, 69px);
+}
+.rail {
+  width: 100vw;
+  position: relative;
+  --print: min(65vw, 315px);
+  --gap: clamp(28px, 5vw, 80px);
+}
+.lights {
+  position: absolute;
+  top: 32px;
+  width: 100%;
+  height: 2px;
+  background: #a57d43;
+  display: flex;
+  justify-content: space-around;
+  box-shadow: 0 0 3px #b58a50;
+}
+.lights i {
+  width: 6px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ffefc7;
+  box-shadow:
+    0 0 6px 2px #ffdf79,
+    0 0 21px 5px #fe9e25;
+  animation: glimmer 4s infinite alternate;
+}
+.lights i:nth-child(odd) {
+  animation-delay: -3s;
+}
+@keyframes glimmer {
+  to {
+    filter: brightness(0.8);
+    opacity: 0.72;
+  }
+}
+.strip {
+  position: relative;
+  display: flex;
+  gap: var(--gap);
+  overflow: auto hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 42px calc((100vw - var(--print)) / 2) 32px;
+}
+.print {
+  flex: 0 0 var(--print);
+  scroll-snap-align: center;
+  position: relative;
+}
+.print:after {
+  position: absolute;
+  content: '';
+  top: -22px;
+  left: 48%;
+  width: 12px;
+  height: 43px;
+  rotate: 7deg;
+  background: linear-gradient(90deg, #ac6d31, #f0c98b 35%, #d19759 65%, #8f582c);
+  box-shadow: 2px 2px 5px #050a205c;
+  border-radius: 2px;
+  pointer-events: none;
+}
+.print button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #fff7e5;
+  color: #302014;
+  width: 100%;
+  height: 100%;
+  rotate: -4deg;
+  box-shadow: 0 10px 24px #0005;
+  padding: 13px 13px 0;
+  text-shadow: none;
+  font: normal clamp(23px, 3vw, 29px)/1.15 var(--script);
+  transform-origin: top center;
+  transition: rotate 0.35s;
+}
+.print:nth-child(even) button {
+  rotate: 4deg;
+}
+.print button:is(:hover, :focus-visible) {
+  rotate: 0deg;
+}
+.print button > span:last-child {
+  min-height: 3.1em;
+  display: grid;
+  align-items: center;
+  padding: 8px 0;
+}
+.snapshot {
+  width: 100%;
+  aspect-ratio: 1.06;
+  object-fit: contain;
+  background: #0d1b2a;
+  display: grid;
+  align-items: end;
+}
+.placeholder {
+  background-size: 240% auto;
+  font: 500 12px/1.6 Inter;
+  color: white;
+}
+.placeholder span {
+  background: #08172abf;
+  padding: 8px;
+}
+.moments {
+  display: flex;
+  gap: 30px 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 20px auto;
+  color: #ffe2a0;
+  font-size: 13px;
+}
+.moments div {
+  width: 96px;
+}
+.moments svg {
+  margin: 0 auto 12px;
+  animation: float 3s infinite;
+}
+#moments {
+  background: radial-gradient(ellipse, #071426ba, transparent);
+}
