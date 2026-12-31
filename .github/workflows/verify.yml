@@ -1,0 +1,31 @@
+name: Verify winter story
+on:
+  push:
+    branches: [main, develop, feature/initial-website]
+  pull_request:
+    branches: [main, develop]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Reject private files
+        run: |
+          if git ls-files | grep -Ei '(^|/)(private|originals|photos|dist|test-results)/|\.local\.|(^|/)\.env|\.(jpe?g|heic|png)$'; then
+            exit 1
+          fi
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
