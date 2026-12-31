@@ -674,3 +674,37 @@ dialog button.glass,
     max-height: 57dvh;
   }
 }
+
+/* Keep the reading area clear while scrolling longer chapters. */
+.world:is(.scene2, .scene3, .scene4, .scene5) .progress {
+  top: calc(var(--top) + 13px);
+  bottom: auto;
+  z-index: 6;
+  background: #04142c87;
+  box-shadow: 0 0 16px 10px #04142c87;
+  border-radius: 16px;
+}
+.world:is(.scene2, .scene3, .scene4, .scene5):after {
+  display: none;
+}
+@media (max-width: 460px) {
+  .world:not(.scene0) .progress {
+    gap: 8px;
+    left: 46%;
+  }
+  .world:not(.scene0) .progress i {
+    width: 5px;
+    height: 5px;
+  }
+  .world:not(.scene0) .progress .active {
+    width: 8px;
+    height: 8px;
+  }
+}
+@media (max-width: 345px) {
+  .world:not(.scene0) .progress {
+    gap: 6px;
+    box-shadow: none;
+    background: none;
+  }
+}
