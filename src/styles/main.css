@@ -580,10 +580,13 @@ dialog button.glass,
 }
 .viewerContent .snapshot {
   min-height: 0;
-  max-height: 65dvh;
+  max-height: min(74dvh, calc(100dvh - var(--top) - var(--bottom) - 185px));
   width: auto;
   max-width: 100%;
   background-color: transparent;
+}
+.viewerContent img.snapshot {
+  aspect-ratio: auto;
 }
 .viewerContent .placeholder {
   width: min(90vw, 65vh);

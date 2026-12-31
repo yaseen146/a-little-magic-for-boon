@@ -54,8 +54,31 @@ test('the complete winter journey', async ({ page }, info) => {
   await page.locator('.print button').first().click()
   const dialog = page.getByRole('dialog')
   await expect(dialog).toBeVisible()
+  const prints = page.locator('.print button')
+  await expect(prints).toHaveCount(6)
+  if (info.project.use.hasTouch) {
+    await dialog.dispatchEvent('touchstart', {
+      touches: [{ clientX: 245, clientY: 200, identifier: 0 }],
+    })
+    await dialog.dispatchEvent('touchend', {
+      changedTouches: [{ clientX: 65, clientY: 200, identifier: 0 }],
+    })
+    await expect(dialog).toContainText('2 / 6')
+    await button('Previous').click()
+  }
   for (let i = 1; i <= 6; i++) {
     await expect(dialog).toContainText(i + ' / 6')
+    const print = prints.nth(i - 1)
+    await expect(dialog.locator('.accent')).toHaveText(
+      await print.locator('span').last().innerText(),
+    )
+    if (await print.locator('img').count()) {
+      const full = dialog.locator('img')
+      await expect(full).toHaveAttribute('alt', (await print.locator('img').getAttribute('alt'))!)
+      await full.evaluate((el: HTMLImageElement) => el.decode())
+      await expect(full).toHaveCSS('aspect-ratio', 'auto')
+      await expect(full).toBeInViewport({ ratio: 0.99 })
+    }
     await button('Next').click()
   }
   await page.keyboard.press('ArrowLeft')
