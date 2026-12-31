@@ -58,3 +58,13 @@
   padding: 12px 18px;
   font-size: 14px;
 }
+.continueStory {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  min-height: 48px;
+  font-size: 13px;
+  color: var(--gold);
+}

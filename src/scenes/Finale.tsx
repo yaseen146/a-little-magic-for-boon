@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
-import { Heart, RotateCcw, Images, Mail, Stars } from 'lucide-react'
+import { Heart, RotateCcw, Images, Mail, Stars, ChevronDown } from 'lucide-react'
 import { useReducedMotion } from 'motion/react'
 import { story as s, type Journey } from '../data/story'
 import { Flourish } from '../components/Details'
@@ -43,6 +43,17 @@ export default function Finale({ go }: Journey) {
         <button className="glass" onClick={() => show(true)}>
           <Heart size={16} />
           Open whenever you feel sad.
+        </button>
+        <button
+          className="continueStory"
+          onClick={() => {
+            document
+              .querySelector('.lines')
+              ?.scrollIntoView({ behavior: reduce ? 'instant' : 'smooth' })
+          }}
+        >
+          Keep reading
+          <ChevronDown size={18} />
         </button>
       </div>
       <div className="lines stage">

@@ -4,7 +4,7 @@ const sample = {
   year: '2027',
   tagline: 'A winter story for the new year.',
   intro: [
-    'Hello, friend...',
+    'Hey, you...',
     "There's a little surprise waiting in the snow for you.",
     'Go on, take a peek.',
   ],

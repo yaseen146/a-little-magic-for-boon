@@ -17,6 +17,7 @@ import '../styles/gallery.css'
 
 export default function Memories({ go }: Journey) {
   const [current, set] = useState(0),
+    [viewed, view] = useState(0),
     [open, show] = useState(false)
   const strip = useRef<HTMLDivElement>(null)
   function move(to: number) {
@@ -61,7 +62,7 @@ export default function Memories({ go }: Journey) {
               <div key={alt} className="print">
                 <button
                   onClick={() => {
-                    set(i)
+                    view(i)
                     show(true)
                     move(i)
                   }}
@@ -107,16 +108,16 @@ export default function Memories({ go }: Journey) {
       {open && (
         <Viewer
           label="Photo viewer"
-          index={current}
+          index={viewed}
           total={6}
           select={(i) => {
-            set(i)
+            view(i)
             move(i)
           }}
           close={() => show(false)}
         >
-          <Photo index={current} full />
-          <p className="accent">{s.photos[current][1]}</p>
+          <Photo index={viewed} full />
+          <p className="accent">{s.photos[viewed][1]}</p>
         </Viewer>
       )}
     </section>

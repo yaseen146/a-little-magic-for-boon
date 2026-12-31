@@ -522,6 +522,23 @@ h2 {
     display: none;
   }
 }
+.snapshot {
+  width: 100%;
+  aspect-ratio: 1.06;
+  object-fit: contain;
+  background: #0d1b2a;
+  display: grid;
+  align-items: end;
+}
+.placeholder {
+  background-size: 240% auto;
+  font: 500 12px/1.6 Inter;
+  color: white;
+}
+.placeholder span {
+  background: #08172abf;
+  padding: 8px;
+}
 html:has(dialog[open]) {
   overflow: hidden;
 }
@@ -575,5 +592,85 @@ dialog button.glass,
   from {
     opacity: 0;
     translate: 0 6px;
+  }
+}
+@media (max-width: 390px) {
+  .brand {
+    font-size: 11px;
+    gap: 6px;
+  }
+  .brand svg {
+    width: 23px;
+  }
+  .glass {
+    padding-inline: 12px;
+  }
+}
+@media (max-width: 759px) {
+  .opening h1 {
+    white-space: nowrap;
+    font-size: min(15.7vw, 12svh);
+  }
+}
+.year span {
+  background: linear-gradient(#fff6cd 25%, #eebf6a 87%);
+  background-clip: text;
+  padding-bottom: 0.15em;
+}
+.year {
+  background: none;
+  margin-bottom: -0.1em;
+}
+@media (min-width: 700px) and (orientation: portrait) {
+  .parcel {
+    width: min(32vw, 27svh);
+  }
+  .opening h1 {
+    font-size: 14vw;
+  }
+  .opening p {
+    max-width: 78%;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  :root {
+    --top: max(10px, env(safe-area-inset-top));
+    --bottom: max(10px, env(safe-area-inset-bottom));
+  }
+  .scene0:before {
+    background: #06182e55;
+  }
+  .progress {
+    bottom: auto;
+    top: calc(var(--top) + 13px);
+  }
+  .world:after {
+    height: 0;
+  }
+  header {
+    background: linear-gradient(#041127d9, transparent);
+  }
+  .opening .quip {
+    color: #fff0d9;
+  }
+  .stage:not(.opening) {
+    padding-top: 78px;
+    padding-bottom: 42px;
+  }
+  .viewerContent h2 {
+    font-size: clamp(19px, 6.5vh, 28px);
+  }
+  .viewerContent {
+    gap: 6px;
+  }
+  .viewerContent .flourish {
+    display: none;
+  }
+  dialog[open] {
+    gap: 10px;
+    padding: 18px 68px;
+  }
+  .viewerContent .snapshot {
+    max-height: 57dvh;
   }
 }

@@ -60,6 +60,7 @@ export function Opening({ start, go }: { start: () => void } & Journey) {
   )
 }
 export function Celebration({ go }: Journey) {
+  const reduce = useReducedMotion()
   useEffect(() => {
     burst(0.37)
   }, [])
@@ -69,7 +70,7 @@ export function Celebration({ go }: Journey) {
         {Array.from(s.year).map((n, i) => (
           <motion.span
             key={i}
-            initial={{ opacity: 0, y: 18 }}
+            initial={reduce ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.1 }}
           >

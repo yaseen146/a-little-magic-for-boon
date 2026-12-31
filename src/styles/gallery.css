@@ -94,23 +94,6 @@
   align-items: center;
   padding: 8px 0;
 }
-.snapshot {
-  width: 100%;
-  aspect-ratio: 1.06;
-  object-fit: contain;
-  background: #0d1b2a;
-  display: grid;
-  align-items: end;
-}
-.placeholder {
-  background-size: 240% auto;
-  font: 500 12px/1.6 Inter;
-  color: white;
-}
-.placeholder span {
-  background: #08172abf;
-  padding: 8px;
-}
 .moments {
   display: flex;
   gap: 30px 14px;

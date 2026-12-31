@@ -132,3 +132,36 @@
     background-size: 138% 100%;
   }
 }
+@media (max-height: 540px) and (orientation: landscape) {
+  .sealed {
+    display: grid;
+    grid-template-columns: 52% 48%;
+    grid-template-rows: auto auto;
+    align-content: center;
+    justify-items: center;
+    gap: 0;
+  }
+  .sealed .flourish {
+    display: none;
+  }
+  .sealed h1 {
+    font-size: clamp(30px, 6vw, 54px);
+    max-width: 94%;
+    align-self: end;
+  }
+  .sealed .accent {
+    align-self: start;
+    margin-top: 16px;
+    font-size: 20px;
+  }
+  .sealed .envelope {
+    grid-row: 1;
+    grid-column: 2;
+    width: min(52vh, 34vw);
+    margin: 6px;
+  }
+  .sealed .tap {
+    grid-row: 2;
+    grid-column: 2;
+  }
+}
